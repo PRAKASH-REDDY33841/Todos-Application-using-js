@@ -120,18 +120,19 @@ function createAndAppendTodo(todo){
 
 addTodoButton.onclick = function(){
     let todoUserInput = document.getElementById("todoUserInput");
-    let todoUserInputValue = todoUserInput.value;
+    let todoUserInputValue = todoUserInput.value.trim();
 
-    let todoLength = todoList.length;
-    todoLength = todoLength + 1;
-    
     if(todoUserInputValue === ""){
         alert("Please Enter a task");
         return;
     }
+
+    let maxUniqueNo = todoList.reduce(function(max, item){
+        return item.uniqueNo > max ? item.uniqueNo : max;
+    }, 0);
     let todo = {
         text: todoUserInputValue,
-        uniqueNo: todoLength,
+        uniqueNo: maxUniqueNo + 1,
         isChecked: false
     }
 
